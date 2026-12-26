@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-26T17:30:01",
+  "slot": "2026-12-26_1730",
+  "host": "OECT (RK3566 ARM64, fnOS 1.2.1202)",
+  "mode": "live_push",
+  "environment": {
+    "dns_test_ip": "104.16.123.96",
+    "dns_hijacked_fakeip": false,
+    "exit_ip": "240e:3a2:4e11:a741:8189:c1fd:b154:7971",
+    "exit_colo": "LAX",
+    "exit_loc": "CN",
+    "proxy_suspicious": false
+  },
+  "published": {
+    "raw": "172.64.148.238:8443",
+    "ip": "172.64.148.238",
+    "port": 8443,
+    "source": "local_cache",
+    "ip_txt_untouched": true
+  },
+  "rules": {
+    "gate_top_n": 12,
+    "blacklist_colos": [
+      "SVO",
+      "DME",
+      "VKO",
+      "LED",
+      "OVB",
+      "KRR",
+      "ROV",
+      "UFA",
+      "KUF",
+      "AER",
+      "MRV",
+      "VVO",
+      "IKT",
+      "KJA",
+      "KGD",
+      "SVX",
+      "CEK",
+      "MSQ",
+      "HAV",
+      "IKA",
+      "THR",
+      "MHD",
+      "FNJ",
+      "DAM",
+      "ALP"
+    ],
+    "retest_url": "https://speed.cloudflare.com/__down?bytes=99999999",
+    "retest_cmd_template": "cfst -tp 8443 -url https://speed.cloudflare.com/__down?bytes=99999999 -t 10 -tlr 0 -tl 9999 -sl 0 -dn 10 -dt 10 -ip \"<winner>,<现任>\" -o retest.csv",
+    "switch_ratio": 1.5,
+    "concurrency_cap": 50,
+    "direct_dns": [
+      "223.5.5.5",
+      "119.29.29.29"
+    ]
+  },
+  "results": {
+    "xiu2_cfst": {
+      "tool": "xiu2_cfst",
+      "error": "Command '['/vol1/cf-bench/bin/cfst', '-f', '/vol1/cf-bench/data/xiu2_ip.txt', '-tp', '8443', '-url', 'https://speed.cloudflare.com/__down?bytes=99999999', '-n', '50', '-t', '4', '-dn', '12', '-dt', '10', '-o', '/vol1/cf-bench/logs/run_2026-12-26_1730/xiu2_cfst.csv', '-p', '0']' timed out after 360 seconds",
+      "verdict": "NO_WINNER_KEEP_PUBLISHED"
+    },
+    "sinspired_bestip": {
+      "tool": "sinspired_bestip",
+      "cmd": "/vol1/cf-bench/bin/bestip -port 8443 -max 50 -speedtest 1 -max-candidates 1500 -cidr-samples 8 -num 12 -not SVO,DME,VKO,LED,OVB,KRR,ROV,UFA,KUF,AER,MRV,VVO,IKT,KJA,KGD,SVX,CEK,MSQ,HAV,IKA,THR,MHD,FNJ,DAM,ALP -url https://speed.cloudflare.com/__down?bytes=99999999 -outfile /vol1/cf-bench/logs/run_2026-12-26_1730/sinspired_bestip.csv",
+      "rc": 0,
+      "elapsed_sec": 287.47,
+      "csv_exists": true,
+      "csv_header": "IP地址,端口,TLS,数据中心,地区,国家,城市,http延迟,tcp延迟,下载速度(MB/s),本机Traceroute状态,Traceroute错误,本地缓存识别ASN候选序列,目标ASN本地前缀候选命中,是否到达目标,ICMP Time Exceeded 跳数",
+      "candidate_count": 7,
+      "gate_checked": [
+        {
+          "rank": 1,
+          "ip": "108.162.195.203",
+          "colo": "SIN",
+          "colo_source": "csv",
+          "speed_mbs": 11.05,
+          "latency_ms": 269.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 2,
+          "ip": "162.159.32.107",
+          "colo": "SIN",
+          "colo_source": "csv",
+          "speed_mbs": 10.47,
+          "latency_ms": 291.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 3,
+          "ip": "141.101.121.12",
+          "colo": "LAX",
+          "colo_source": "csv",
+          "speed_mbs": 7.69,
+          "latency_ms": 566.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 4,
+          "ip": "103.21.244.143",
+          "colo": "LAX",
+          "colo_source": "csv",
+          "speed_mbs": 6.32,
+          "latency_ms": 527.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 5,
+          "ip": "104.25.68.112",
+          "colo": "FRA",
+          "colo_source": "csv",
+          "speed_mbs": 4.25,
+          "latency_ms": 653.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 6,
+          "ip": "190.93.246.230",
+          "colo": "LAX",
+          "colo_source": "csv",
+          "speed_mbs": 1.85,
+          "latency_ms": 533.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 7,
+          "ip": "104.21.39.248",
+          "colo": "AMS",
+          "colo_source": "csv",
+          "speed_mbs": 1.77,
+          "latency_ms": 521.0,
+          "blocked": false,
+          "passed": true
+        }
+      ],
+      "winner": {
+        "rank": 1,
+        "ip": "108.162.195.203",
+        "colo": "SIN",
+        "colo_source": "csv",
+        "speed_mbs": 11.05,
+        "latency_ms": 269.0,
+        "blocked": false,
+        "passed": true
+      },
+      "retest": {
+        "cmd": "/vol1/cf-bench/bin/cfst -tp 8443 -url https://speed.cloudflare.com/__down?bytes=99999999 -t 10 -tlr 0 -tl 9999 -sl 0 -dn 10 -dt 10 -ip 108.162.195.203,172.64.148.238 -o /vol1/cf-bench/logs/run_2026-12-26_1730/retest_sinspired_bestip.csv -p 0",
+        "rc": 0,
+        "winner_speed_mbs": 14.23,
+        "winner_latency_ms": 71.71,
+        "published_speed_mbs": 14.03,
+        "published_latency_ms": 73.11,
+        "winner_speed_zero": false,
+        "published_speed_zero": false,
+        "zero_sides": [],
+        "invalid_reason": null,
+        "ratio": 1.0143,
+        "verdict": "KEEP_PUBLISHED",
+        "rows": [
+          {
+            "ip": "108.162.195.203",
+            "speed_mbs": 14.23,
+            "latency_ms": 71.71,
+            "colo": "SIN"
+          },
+          {
+            "ip": "172.64.148.238",
+            "speed_mbs": 14.03,
+            "latency_ms": 73.11,
+            "colo": "SIN"
+          }
+        ],
+        "stderr_tail": "1 / 2 [----------------------------------------↗_________________________________________]          1 / 2 [----------------------------------------↘_________________________________________]          1 / 2 [----------------------------------------↙_________________________________________]          1 / 2 [----------------------------------------↖_________________________________________]          2 / 2 [----------------------------------------------------------------------------------]          "
+      },
+      "verdict": "KEEP_PUBLISHED",
+      "stderr_tail": "",
+      "stdout_tail": "3 #SG-11.05 MB/s 平均延迟 71  ms\n162.159.32.107 :8443 #SG-10.47 MB/s 平均延迟 75  ms\n141.101.121.12 :8443 #US-7.69 MB/s 平均延迟 169 ms\n103.21.244.143 :8443 #US-6.32 MB/s 平均延迟 157 ms\n104.25.68.112  :8443 #DE-4.25 MB/s 平均延迟 191 ms\n190.93.246.230 :8443 #US-1.85 MB/s 平均延迟 150 ms\n104.21.39.248  :8443 #NL-1.77 MB/s 平均延迟 194 ms\n\n\u001b[32m> 优质 IP 写入 /vol1/cf-bench/logs/run_2026-12-26_1730/sinspired_bestip.csv，耗时 287 秒\u001b[0m\n\u001b[31m> 低速或失败 IP 写入 result_Unqualified.csv，耗时 287 秒\u001b[0m\n\n> 优质 IP 数量：\u001b[32m7\u001b[0m，是否上传数据？(y/n): 退出程序\n"
+    },
+    "poemmisty_cfdata": {
+      "tool": "poemmisty_cfdata",
+      "cmd": "/vol1/cf-bench/bin/cfdata official -port 8443 -dns 223.5.5.5,119.29.29.29 -threads 50 -speed-threads 1 -speed-limit 12 -scan-mode httping -skip-geo -speed-url https://speed.cloudflare.com/__down?bytes=99999999 -format csv -fields all -no-color -progress=false -upload none -out /vol1/cf-bench/logs/run_2026-12-26_1730/poemmisty_cfdata.csv",
+      "rc": 0,
+      "elapsed_sec": 321.75,
+      "csv_exists": true,
+      "csv_header": "IP地址,端口号,丢包率,网络延迟,扫描方式,下载速度,数据中心,落地区域,地区,城市",
+      "candidate_count": 4,
+      "gate_checked": [
+        {
+          "rank": 1,
+          "ip": "172.64.52.224",
+          "colo": "NRT",
+          "colo_source": "csv",
+          "speed_mbs": 11.34,
+          "latency_ms": 148.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 2,
+          "ip": "108.162.198.30",
+          "colo": "NRT",
+          "colo_source": "csv",
+          "speed_mbs": 11.13,
+          "latency_ms": 164.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 3,
+          "ip": "172.64.53.192",
+          "colo": "NRT",
+          "colo_source": "csv",
+          "speed_mbs": 11.12,
+          "latency_ms": 159.0,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "rank": 4,
+          "ip": "172.64.229.5",
+          "colo": "NRT",
+          "colo_source": "csv",
+          "speed_mbs": 0.0,
+          "latency_ms": 318.0,
+          "blocked": false,
+          "passed": true
+        }
+      ],
+      "winner": {
+        "rank": 1,
+        "ip": "172.64.52.224",
+        "colo": "NRT",
+        "colo_source": "csv",
+        "speed_mbs": 11.34,
+        "latency_ms": 148.0,
+        "blocked": false,
+        "passed": true
+      },
+      "retest": {
+        "cmd": "/vol1/cf-bench/bin/cfst -tp 8443 -url https://speed.cloudflare.com/__down?bytes=99999999 -t 10 -tlr 0 -tl 9999 -sl 0 -dn 10 -dt 10 -ip 172.64.52.224,172.64.148.238 -o /vol1/cf-bench/logs/run_2026-12-26_1730/retest_poemmisty_cfdata.csv -p 0",
+        "rc": 0,
+        "winner_speed_mbs": 13.45,
+        "winner_latency_ms": 54.56,
+        "published_speed_mbs": 13.85,
+        "published_latency_ms": 76.01,
+        "winner_speed_zero": false,
+        "published_speed_zero": false,
+        "zero_sides": [],
+        "invalid_reason": null,
+        "ratio": 0.9711,
+        "verdict": "KEEP_PUBLISHED",
+        "rows": [
+          {
+            "ip": "172.64.148.238",
+            "speed_mbs": 13.85,
+            "latency_ms": 76.01,
+            "colo": "SIN"
+          },
+          {
+            "ip": "172.64.52.224",
+            "speed_mbs": 13.45,
+            "latency_ms": 54.56,
+            "colo": "NRT"
+          }
+        ],
+        "stderr_tail": "1 / 2 [----------------------------------------↗_________________________________________]          1 / 2 [----------------------------------------↘_________________________________________]          1 / 2 [----------------------------------------↙_________________________________________]          1 / 2 [----------------------------------------↖_________________________________________]          2 / 2 [----------------------------------------------------------------------------------]          "
+      },
+      "verdict": "KEEP_PUBLISHED",
+      "stderr_tail": "",
+      "stdout_tail": "[proxy-check] 已通过 --skip-geo 跳过地区/代理环境验证\n已导出 4 行到 /vol1/cf-bench/logs/run_2026-12-26_1730/poemmisty_cfdata.csv\n"
+    }
+  }
+}
